@@ -1,0 +1,31 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Composer / PHP
+/vendor/
+.phpunit.result.cache
+
+# Laravel
+.env
+/storage/*.key
+/storage/logs/
+/storage/framework/
+bootstrap/cache/
+
+# Frontend build
+/frontend/dist/
+frontend/node_modules/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# OS files
+.DS_Store
+Thumbs.db

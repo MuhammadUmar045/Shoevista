@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Shoe illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="shoe" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="sole" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" rx="72" fill="url(#bg)"/>
+  <circle cx="920" cy="160" r="120" fill="#e2e8f0" opacity="0.6"/>
+  <circle cx="220" cy="610" r="180" fill="#dbeafe" opacity="0.28"/>
+  <path d="M170 500c120 0 190-74 308-74 84 0 126 40 212 40 64 0 112-21 190-21 60 0 92 24 92 68v44H170v-57c0-0.6 0-0.9 0-0.9z" fill="url(#sole)"/>
+  <path d="M212 477c28-51 86-116 174-116 72 0 140 35 184 87 24 29 63 47 106 47h106c22 0 42 18 42 40v18H198v-18c0-19 6-39 14-58z" fill="url(#shoe)"/>
+  <path d="M295 419c36-43 82-72 138-72 64 0 120 27 164 76" fill="none" stroke="#64748b" stroke-width="30" stroke-linecap="round"/>
+  <path d="M340 423h198" stroke="#f8fafc" stroke-width="16" stroke-linecap="round" opacity="0.9"/>
+  <path d="M360 455h220" stroke="#f8fafc" stroke-width="12" stroke-linecap="round" opacity="0.8"/>
+  <circle cx="388" cy="550" r="16" fill="#f8fafc"/>
+  <circle cx="436" cy="550" r="16" fill="#f8fafc"/>
+  <circle cx="484" cy="550" r="16" fill="#f8fafc"/>
+  <circle cx="532" cy="550" r="16" fill="#f8fafc"/>
+  <path d="M660 468c44 0 84-18 120-18 23 0 40 7 56 18" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linecap="round" opacity="0.7"/>
+</svg>

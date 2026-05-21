@@ -1,0 +1,63 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+$command = $argv[1] ?? null;
+
+if ($command === 'key:generate') {
+    $showKey = in_array('--show', $argv, true);
+    $envPath = __DIR__ . DIRECTORY_SEPARATOR . '.env';
+    $examplePath = __DIR__ . DIRECTORY_SEPARATOR . '.env.example';
+
+    if (!file_exists($envPath) && file_exists($examplePath)) {
+        copy($examplePath, $envPath);
+    }
+
+    $key = 'base64:' . base64_encode(random_bytes(32));
+
+    $envContents = file_exists($envPath) ? file_get_contents($envPath) : '';
+    if ($envContents === false) {
+        fwrite(STDERR, "Unable to read .env\n");
+        exit(1);
+    }
+
+    if (preg_match('/^APP_KEY=.*$/m', $envContents)) {
+        $envContents = preg_replace('/^APP_KEY=.*$/m', 'APP_KEY=' . $key, $envContents) ?? $envContents;
+    } else {
+        $envContents = rtrim($envContents);
+        $envContents .= ($envContents === '' ? '' : PHP_EOL) . 'APP_KEY=' . $key . PHP_EOL;
+    }
+
+    if (file_put_contents($envPath, $envContents) === false) {
+        fwrite(STDERR, "Unable to write .env\n");
+        exit(1);
+    }
+
+    if ($showKey) {
+        echo $key . PHP_EOL;
+    } else {
+        echo "Application key set successfully." . PHP_EOL;
+    }
+
+    exit(0);
+}
+
+$autoload = __DIR__ . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR . 'autoload.php';
+if (!file_exists($autoload)) {
+    fwrite(STDERR, "Composer dependencies are not installed. Run 'composer install' first.\n");
+    exit(1);
+}
+
+require $autoload;
+
+$app = require_once __DIR__ . DIRECTORY_SEPARATOR . 'bootstrap' . DIRECTORY_SEPARATOR . 'app.php';
+
+$kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
+$status = $kernel->handle(
+    $input = new Symfony\Component\Console\Input\ArgvInput(),
+    new Symfony\Component\Console\Output\ConsoleOutput()
+);
+
+$kernel->terminate($input, $status);
+exit($status);

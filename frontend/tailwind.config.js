@@ -1,0 +1,14 @@
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}', './*.jsx'],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: {
+        soft: '0 20px 50px rgba(15, 23, 42, 0.08)',
+      },
+    },
+  },
+  plugins: [],
+};
